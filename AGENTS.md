@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for AI coding agents working in this repository. This file holds what applies everywhere; rules for one part of the repository live in an `AGENTS.md` in that directory (`phyx/`, `test/`), which Claude Code loads once it reads a file there. Keep it that way: add a rule here only if it bites before an agent has opened any file in the directory it concerns. There is deliberately no `CLAUDE.md`: Claude Code reads `AGENTS.md` itself, but by default only when no `CLAUDE.md` exists at or above the working directory, so adding one (even a symlink) hides every nested `AGENTS.md`.
+Guidance for AI coding agents working in this repository. This file holds what applies everywhere; rules for one part of the repository live in an `AGENTS.md` in that directory (`phyx/`, `phylogenies/`, `scripts/phylogenies/`, `test/`), which Claude Code loads once it reads a file there. Keep it that way: add a rule here only if it bites before an agent has opened any file in the directory it concerns. There is deliberately no `CLAUDE.md`: Claude Code reads `AGENTS.md` itself, but by default only when no `CLAUDE.md` exists at or above the working directory, so adding one (even a symlink) hides every nested `AGENTS.md`.
 
 ## Overview
 
@@ -30,7 +30,7 @@ PhyloRegnum DB dump (JSON, in the git-ignored data/)
     → JPhyloRef (Java) → reasoning/test results
 ```
 
-`phyx/` holds the curated Phyx files: `from_papers/` (from peer-reviewed papers), `phylonym/` (from PhyloRegnum) and `encrypted/` (git-crypt).
+`phyx/` holds the curated Phyx files: `from_papers/` (from peer-reviewed papers), `phylonym/` (from PhyloRegnum) and `encrypted/` (git-crypt). `phylogenies/` is the shared reference-phylogeny store, being migrated out of `phyx/phylonym/` (see `phylogenies/README.md` and `phylogenies/migration/README.md`); its tooling is in `scripts/phylogenies/`. `lib/` holds the shared modules, including `files.js`, the one recursive `*.json` walker: use it rather than writing another.
 
 ## Gotchas
 
@@ -39,4 +39,5 @@ PhyloRegnum DB dump (JSON, in the git-ignored data/)
 - **In standalone scripts, import phyx.js wrappers directly**, e.g. `require('@phyloref/phyx/src/wrappers/TaxonConceptWrapper')`, as `regnum2phyx.js` does. The package index pulls in `PhyxWrapper → jsonld`, which breaks under newer Node. Mocha tests can use the index.
 - **Specifier limits quietly drop phyloreferences, even when unset.** `MAX_INTERNAL_SPECIFIERS` and `MAX_EXTERNAL_SPECIFIERS` (defaults 7 and 10) apply to the build as well as the tests: `phyx2ontology.js` leaves any phyloreference over either limit out of `CLADO.json` with only a warning on stderr, and `test_phyx.js` skips the conversion tests (fast and slow) for every file containing one. Raise them to include larger phyloreferences, and check that a value left in the shell from a test run hasn't lowered them before `npm run build-ontology`.
 - **Nothing checks resolution by default, and the slow tests currently can't.** Only `RUN_SLOW_TESTS` asks JPhyloRef whether a phyloreference resolves to its expected node, and at present no phyloreference resolves to any node (#132). A slow-test failure says nothing about the file under test; see `test/AGENTS.md`.
+- **The phylogeny store's generated files are regenerated, never edited or merged by hand**: the `PHYLO_*.json` files, `phylogenies/phylo-ids.json`, the CSVs in `phylogenies/migration/` and the `trees` section of `phylogenies/attribution.json`. Change the source (`phyx/phylonym/`, or git history for attribution) and re-run the script; see `phylogenies/AGENTS.md`.
 - **Git-crypt:** files in `phyx/encrypted/` are encrypted; `phyx2ontology.js` and `test_phyx.js` skip them by their `\x00GITCRYPT` magic bytes. In an unlocked repository, `git cat-file --textconv <rev>:<path>` decrypts a blob from any revision without a checkout. A linked worktree cannot decrypt (git-crypt looks for its keys under `.git/worktrees/<name>/`), so work in the main checkout.
