@@ -136,8 +136,11 @@ goes away with it.
 ## Curator attribution
 
 `attribution.json` records who transcribed each tree and who revised it since, keyed by
-`PHYLO_NNNN`. Trees that nobody can yet be credited with are tracked in
-[#125](https://github.com/phyloref/clade-ontology/issues/125).
+`PHYLO_NNNN`. Every tree in the store has a transcriber: most are read from the history, and the
+two whose commit names nobody (`PHYLO_0064` and `PHYLO_0101`) are credited in `overrides` on the
+word of the maintainer who committed them
+([#125](https://github.com/phyloref/clade-ontology/issues/125)). A new tree whose commit names no
+curator gets an override too; the script prints it as `(unattributed)` until then.
 
 ```jsonc
 {

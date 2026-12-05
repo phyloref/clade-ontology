@@ -41,11 +41,9 @@ update this section when a round lands.*
   phyloreference resolves to the intended node on its trees, before or after the migration.
 - **Fixes to the trees themselves** wait in issues:
   [#138](https://github.com/phyloref/clade-ontology/issues/138) (placeholder branch lengths),
-  [#139](https://github.com/phyloref/clade-ontology/issues/139) (`root` labels),
-  [#140](https://github.com/phyloref/clade-ontology/issues/140) (numbered tips) and
-  [#125](https://github.com/phyloref/clade-ontology/issues/125) (two trees with no recoverable
-  curator). They are easier after round 2: until then, editing a tree's Newick gives it a new
-  `PHYLO_` id.
+  [#139](https://github.com/phyloref/clade-ontology/issues/139) (`root` labels) and
+  [#140](https://github.com/phyloref/clade-ontology/issues/140) (numbered tips). They are easier
+  after round 2: until then, editing a tree's Newick gives it a new `PHYLO_` id.
 
 ## Roadmap
 
