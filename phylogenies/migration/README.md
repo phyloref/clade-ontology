@@ -207,8 +207,13 @@ The salvage and the attribution read their history from four annotated tags, not
 | --- | --- |
 | `archive/summer_curation` | the tip of PR #45, which the salvage reads its 14 trees from |
 | `archive/add-support-for-testing-against-open-tree` | PR #79's branch as the salvage read it: 15 trees |
-| `archive/summer_curation_with_phyx_js` | the original 2018 commits that `attribution.json` cites (13 of them), later rebased onto PR #45's branch under new hashes |
-| `archive/phyxtract-v2` | the only archived ref holding one more commit that `attribution.json` cites |
+| `archive/summer_curation_with_phyx_js` | Rebecca Stubbs's 2018 transcriptions as first committed, later rebased onto PR #45's branch under new hashes; `attribution.json` cites 13 of these originals |
+| `archive/phyxtract-v2` | `ff4e8d6` (2020-08-25), the commit that introduced `PHYLO_0064` and `PHYLO_0101`, which no other archived ref holds |
+
+The last two branches never had a pull request of their own. `summer_curation_with_phyx_js` is
+PR #45's work before its rebase. `phyxtract-v2` is a working branch: PR #73's `phyxtract.py`
+rebased onto 2020's `master`, the move of the Phylonym files out of `phyx/encrypted/`, and fixes
+to their specifiers, among them `ff4e8d6`. Their pull requests' threads (#45, #73) point here.
 
 **Never delete or move these tags.** The ledgers cite commits that only they hold, so deleting one
 leaves those citations pointing at nothing once GitHub garbage-collects the commits, and the
